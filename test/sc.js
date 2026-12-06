@@ -1,23 +1,21 @@
 `use strict`;
 
-let click = document.querySelector(`#click`);
-let res = document.querySelector(`#res`);
-let count = document.querySelector(`.count`);
-let text;
 
-if(window.localStorage.length === 0) {
-   window.localStorage.setItem(`text`, ``); 
-} else {
-    count.value = window.localStorage.getItem(`text`);
+class NumberNode {
+    constructor(value) {
+        this.type = 'NUMBER';
+        this.value = Number(value);
+    }
 }
 
+class ActionNode {
+    constructor(operator, leftNode, rightNode) {
+        this.type = 'ACTION';
+        this.operator = operator;
+        this.left = leftNode;
+        this.right = rightNode;
+    }
+}
 
-
-click.addEventListener(`click`, function (e) {
-    window.localStorage.setItem(`text`, count.value);
-});
-
-res.addEventListener(`click`, function (e) {
-    window.localStorage.setItem(`text`, ``)
-    count.value = ``
-})
+let myTree = new ActionNode(`+`, new NumberNode(5), new ActionNode(`*`,  new NumberNode(10), new NumberNode(2)));
+console.log(JSON.stringify(myTree, null, 2));
